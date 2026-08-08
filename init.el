@@ -247,6 +247,18 @@ Set this in early-init-local.el to override it for a machine.")
 
 (setq org-default-notes-file (expand-file-name "inbox.org" reaktor/org-private-dir))
 
+(defun reaktor/org-goto-current-year ()
+  "Move point to the top-level headline naming the current year.
+Append the headline at the end of the buffer when it is missing."
+  (let ((year (format-time-string "%Y")))
+    (goto-char (point-min))
+    (if (re-search-forward (format "^\\* %s[ \t]*$" year) nil t)
+        (beginning-of-line)
+      (goto-char (point-max))
+      (unless (bolp) (insert "\n"))
+      (insert "* " year "\n")
+      (forward-line -1))))
+
 ;; Org capture templates
 (setq org-capture-templates
       `(("t" "Task" entry
@@ -254,11 +266,13 @@ Set this in early-init-local.el to override it for a machine.")
          "* TODO %?\n%U\n%a"
          :empty-lines 1)
         ("v" "Vacation/Trip" entry
-         (file+headline ,(expand-file-name "putovanja.org" reaktor/org-shared-dir) "2026")
+         (file+function ,(expand-file-name "putovanja.org" reaktor/org-shared-dir)
+                        reaktor/org-goto-current-year)
          (file ,(expand-file-name "vacation.org" reaktor/org-templates-dir))
          :empty-lines 1)
         ("e" "Excursion/Day Trip" entry
-         (file+headline ,(expand-file-name "putovanja.org" reaktor/org-shared-dir) "Izlet")
+         (file+function ,(expand-file-name "putovanja.org" reaktor/org-shared-dir)
+                        reaktor/org-goto-current-year)
          (file ,(expand-file-name "excursion.org" reaktor/org-templates-dir))
          :empty-lines 1)
         ("m" "Movie (IMDB)" entry
