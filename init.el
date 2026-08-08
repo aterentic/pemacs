@@ -340,7 +340,7 @@ Set this in early-init-local.el to override it for a machine.")
 	  ("sr" "Shopping review" tags-todo "TODO=\"TODO\"+shopping+review")
 	  ("ss" "Supplies" tags-todo "TODO=\"NEED\"|TODO=\"TODO\"+supplies")
 	  ("t" . "Travel")
-	  ("tt" "Travel" tags-todo "+putovanje+TODO={TODO\\|PACK}")
+	  ("tt" "Travel" tags-todo "+travel+TODO={TODO\\|PACK}")
 	  ("tp" "Packing" tags-todo "TODO=\"PACK\"")
 	  ("r" "Reminders"
 	   ((agenda "" ((org-agenda-span 'day))))
