@@ -377,6 +377,10 @@ Append the headline at the end of the buffer when it is missing."
   (org-link-file-path-type 'relative)
   (org-id-link-to-org-use-id 'create-if-interactive-and-no-custom-id)
   (org-startup-indented t)
+  (org-startup-with-inline-images t)
+  ;; A drawing exports at its full canvas size, which is far wider than any
+  ;; window; a bare number caps the preview while #+ATTR_ORG still wins.
+  (org-image-actual-width '(600))
   :config
   (add-to-list 'org-modules 'org-habit)
   (add-to-list 'org-modules 'org-id)
