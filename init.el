@@ -416,6 +416,22 @@ Append the headline at the end of the buffer when it is missing."
   (org-re-reveal-root "https://cdn.jsdelivr.net/npm/reveal.js@6.0.1")
   (org-re-reveal-revealjs-version "6"))
 
+;; Not on MELPA; the canvas is a web page any device on the network can reach,
+;; so pairing is on to keep a stranger's browser from drawing into a buffer.
+;; Pinned to a reviewed tag so upstream cannot land code that runs here unread.
+(use-package org-draw
+  :vc (:url "https://github.com/larrasket/org-draw" :rev "0.3.0")
+  :after org
+  :custom
+  (org-draw-require-pairing t)
+  ;; Draw in an xwidget buffer instead of on another device; needs an Emacs
+  ;; built --with-xwidgets.
+  (org-draw-web-open-function #'xwidget-webkit-browse-url)
+  :bind (:map org-mode-map
+              ("C-c d d" . org-draw)
+              ("C-c d e" . org-draw-edit)
+              ("C-c d s" . org-draw-setup)))
+
 (use-package org-crypt
   :ensure nil
   :after org

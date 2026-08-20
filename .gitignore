@@ -29,3 +29,4 @@ recentf
 /forge-database.sqlite
 *.elc
 CLAUDE.md
+/org-draw-tokens
