@@ -374,9 +374,12 @@ Append the headline at the end of the buffer when it is missing."
   :custom
   (org-enforce-todo-dependencies t)
   (org-link-elisp-skip-confirm-regexp "^(org-agenda ")
+  (org-link-file-path-type 'relative)
+  (org-id-link-to-org-use-id 'create-if-interactive-and-no-custom-id)
   (org-startup-indented t)
   :config
   (add-to-list 'org-modules 'org-habit)
+  (add-to-list 'org-modules 'org-id)
   (setq org-log-into-drawer t))
 
 (setq org-refile-targets
