@@ -38,6 +38,8 @@ Unmatched genres are silently dropped.")
           '(("Content-Type" . "application/json")
             ("x-imdb-client-name" . "imdb-web-next")))
          (buffer (url-retrieve-synchronously "https://graphql.imdb.com/")))
+    (unless buffer
+      (user-error "Could not reach the IMDB API"))
     (unwind-protect
         (with-current-buffer buffer
           (goto-char (point-min))
