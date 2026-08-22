@@ -35,7 +35,8 @@ Unmatched genres are silently dropped.")
          (url-request-data (json-serialize `((query . ,query))))
          (url-request-method "POST")
          (url-request-extra-headers
-          '(("Content-Type" . "application/json")))
+          '(("Content-Type" . "application/json")
+            ("x-imdb-client-name" . "imdb-web-next")))
          (buffer (url-retrieve-synchronously "https://graphql.imdb.com/")))
     (unwind-protect
         (with-current-buffer buffer
