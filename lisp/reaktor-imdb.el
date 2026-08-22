@@ -41,10 +41,14 @@ Unmatched genres are silently dropped.")
     (unwind-protect
         (with-current-buffer buffer
           (goto-char (point-min))
-          (re-search-forward "\n\n" nil t)
-          (let ((json (json-parse-string (buffer-substring (point) (point-max))
-                                         :object-type 'alist)))
-            (alist-get 'title (alist-get 'data json))))
+          (let ((status (and (looking-at "HTTP/[0-9.]+ \\([0-9]+\\)")
+                             (string-to-number (match-string 1)))))
+            (unless (eql status 200)
+              (user-error "IMDB API returned HTTP %s" (or status "no status line")))
+            (re-search-forward "\n\n" nil t)
+            (let ((json (json-parse-string (buffer-substring (point) (point-max))
+                                           :object-type 'alist)))
+              (alist-get 'title (alist-get 'data json)))))
       (kill-buffer buffer))))
 
 (defun reaktor/imdb--format-duration (seconds)
