@@ -390,6 +390,11 @@ Append the headline at the end of the buffer when it is missing."
 (setq org-refile-use-outline-path 'file
       org-outline-path-complete-in-steps nil)
 
+;; A daemon launch has already started the server; starting it a second time
+;; there recreates the socket and drops the clients connected over it.
+(require 'server)
+(unless (server-running-p) (server-start))
+
 (use-package org-modern
   :hook
   (org-mode . org-modern-mode)
