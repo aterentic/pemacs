@@ -72,7 +72,8 @@
         (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
         (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
         (python "https://github.com/tree-sitter/tree-sitter-python")
-        (json "https://github.com/tree-sitter/tree-sitter-json")))
+        (json "https://github.com/tree-sitter/tree-sitter-json")
+        (kotlin "https://github.com/fwcd/tree-sitter-kotlin")))
 
 (defun reaktor/install-treesit-grammars ()
   "Install every grammar in `treesit-language-source-alist' that is missing.
@@ -804,6 +805,22 @@ Append the headline at the end of the buffer when it is missing."
               ("C-c t f" . go-test-current-file)
               ("C-c t t" . go-test-current-test)
               ("C-c t p" . go-test-current-project)))
+
+;;; kotlin
+;; kotlin-language-server bundles a Kotlin compiler whose IntelliJ version
+;; parser rejects a feature version as new as JDK 25 and aborts at startup.
+(defun reaktor/kotlin-lsp ()
+  "Start `lsp' for Kotlin under a JDK the language server can parse."
+  (when-let* ((java-home (string-trim
+                          (shell-command-to-string "/usr/libexec/java_home -v 21 2>/dev/null")))
+              ((file-directory-p java-home)))
+    (setq-local process-environment (cons (concat "JAVA_HOME=" java-home)
+                                          process-environment)))
+  (lsp-deferred))
+
+(use-package kotlin-ts-mode
+  :mode ("\\.kts?\\'" . kotlin-ts-mode)
+  :hook (kotlin-ts-mode . reaktor/kotlin-lsp))
 
 ;;; javascript
 (defun reaktor/web-mode-setup ()
