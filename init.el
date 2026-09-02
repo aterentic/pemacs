@@ -686,7 +686,8 @@ Append the headline at the end of the buffer when it is missing."
 (use-package ediff
   :ensure nil
   :custom
-  (ediff-window-setup-function 'ediff-setup-windows-plain))
+  (ediff-window-setup-function 'ediff-setup-windows-plain)
+  (ediff-split-window-function 'split-window-horizontally))
 
 (use-package yasnippet
   :hook ((prog-mode . yas-minor-mode)
