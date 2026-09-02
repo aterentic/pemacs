@@ -683,7 +683,10 @@ Append the headline at the end of the buffer when it is missing."
 (use-package git-link
   :defer t)
 
-(setopt ediff-window-setup-function 'ediff-setup-windows-plain)
+(use-package ediff
+  :ensure nil
+  :custom
+  (ediff-window-setup-function 'ediff-setup-windows-plain))
 
 (use-package yasnippet
   :hook ((prog-mode . yas-minor-mode)
